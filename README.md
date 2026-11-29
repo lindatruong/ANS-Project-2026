@@ -1,155 +1,71 @@
-# Who Connects Europe's Research Network, and Who Benefits?
+# Horizon Europe Research Collaboration Networks
 
-**Network analysis of Horizon Europe research projects**
+**Who Connects Europe's Research Network, and Who Benefits?**
 
-Applied Network Science 2026 · Corvinus University of Budapest
+Balázs Réka, Bíbor Bársony, Linda Truong, Grace McCullough
+Corvinus University of Budapest · Applied Network Science 2026
 
-**Authors:** Balázs Réka, Bíbor Bársony, Linda Truong, Grace McCullough
+This project examines the structure of research collaboration within Horizon Europe, focusing on community structure, highly connected organizations, brokerage, geographical patterns and research funding. It asks how brokers (organizations with more betweenness than their degree predicts) differ from the most connected organizations ("giants"), and what this reveals about the geography of collaboration and the distribution of funding.
 
----
+## Key findings
 
-## Overview
+- **Communities are more scientific than national.** Four Louvain communities each span 32–35 countries; dominant scientific field (AMI = 0.202) is far more associated with membership than country (0.011).
+- **Giants and brokers are rarely the same organizations.** Only 4 of the top 50 brokers are also among the 50 highest-degree giants.
+- **Geography differs by role.** North-West Europe has 35 giants but 22 brokers; Central-East Europe has 2 giants but 13 brokers.
+- **No clear funding premium for brokerage.** Degree is positively associated with EU funding per project, but above-expected betweenness is not.
+- **Giants matter more for connectivity.** Removing them shrinks the largest connected component more than removing brokers.
+- **Caveats.** Individual broker rankings are sensitive to methodology and to the projects observed, and brokerage is a structural position, not evidence of strategy or causal advantage.
 
-A university with hundreds of research partners is an obvious candidate for one of Europe's most important research institutions. But a much smaller organization that links partners who would otherwise have little reason to work together may matter just as much for how the network holds together. A ranking based on partner counts alone struggles to tell these two roles apart.
+See the paper for full results and robustness checks.
 
-This repository contains the data, code and analysis behind our paper, which asks:
+## Repository structure
 
-> **How do brokers differ from the most connected organizations in Horizon Europe, and what does this reveal about the geography of research collaboration and the distribution of funding?**
-
-We build an organization-level collaboration network from Horizon Europe projects, examine its community structure, compare large hubs ("giants") with unusually well-positioned institutions ("brokers"), and test whether the distinction holds up under changes to our methodology.
-
-## Key Findings
-
-- **Communities are more scientific than national.** Louvain detects four communities (modularity = 0.2426), each spanning 32–35 countries. Dominant scientific field is far more strongly associated with community membership (AMI = 0.202) than country (0.011) or organization type (0.006).
-- **Giants and brokers are rarely the same organizations.** Degree and betweenness are highly correlated (Spearman ρ = 0.94), so raw betweenness mostly reproduces a degree ranking. After controlling for degree, only 4 of the top 50 brokers are also among the 50 highest-degree giants.
-- **Geography differs by role.** North-West Europe contributes 35 giants but 22 brokers; Central-East Europe contributes 2 giants but 13 brokers (against 5.1 expected under proportional representation). This comparison is descriptive and should be read cautiously.
-- **Giants hold a large share of funding.** The 50 giants (2.6% of sampled institutions) account for 24.4% of membership records and 30.3% of observed EU funding.
-- **No clear funding premium for brokerage.** Conditional on controls, degree is positively associated with EU funding per project, but above-expected betweenness is not.
-- **Giants matter more for connectivity.** Removing the 50 giants leaves 90.9% of nodes in the largest component, compared with 95.3% after removing brokers and 96.6% under one random ordering.
-- **The role distinction is more stable than individual rankings.** Individual broker lists change substantially with the methodology and the projects observed, and a stricter null model suggests that research-area structure explains part of the apparent brokerage advantage.
-
-See the paper for full results, caveats and robustness checks.
-
-## Repository Structure
-
-```
-ANS-Project-2026/
-├── horizon_europe/            # Horizon Europe data (nodes.csv, edges.csv)
-├── h2020/                     # Horizon 2020 data from the same collection;
-│                              #   the paper's analysis uses Horizon Europe only
-├── ANS_06_utils.py            # Helper functions used by the notebook
-├── network_project_new.ipynb  # Main analysis notebook (reproduces all results)
-├── requirements.txt           # Python dependencies
-└── README.md
-```
-
-## Getting Started
-
-### Requirements
-
-- Python 3.12 (the saved notebook was run with Python 3.12.10)
-- Jupyter Notebook or JupyterLab
-- The packages listed in `requirements.txt`
-
-### Installation
-
-```bash
-git clone https://github.com/lindatruong/ANS-Project-2026.git
-cd ANS-Project-2026
-
-# Optional: create a virtual environment
-python -m venv .venv
-source .venv/bin/activate      # On Windows: .venv\Scripts\activate
-
-pip install -r requirements.txt
-```
-
-### Running the Analysis
-
-Run the notebook **from the repository root** so that it can find the data files and `ANS_06_utils.py`:
-
-```bash
-jupyter notebook network_project_new.ipynb
-```
-
-Then run all cells in order. The notebook builds the network, runs the community detection, brokerage, funding, removal and robustness analyses, and produces the figures used in the paper.
+* `network_project_new.ipynb`: Main notebook containing data preparation, network construction, community detection, centrality analysis, regressions and robustness checks.
+* `ANS_06_utils.py`: Supporting network analysis functions.
+* `horizon_europe/`: Input dataset used in the analysis.
+* `h2020/`: Horizon 2020 data, not used in the main analysis.
+* `requirements.txt`: Python package versions used in the project.
 
 ## Data
 
-We use the **Horizon Europe** subset of the Netzschleuder CORDIS collection (European Commission, 2026; Netzschleuder, 2026), provided here as:
+The project uses the Horizon Europe subset of the Netzschleuder CORDIS network collection, using the snapshot included in this repository rather than downloading a new version. This snapshot does not cover the complete 2021–2027 programme.
 
-- `horizon_europe/nodes.csv`
-- `horizon_europe/edges.csv`
+Data source: https://networks.skewed.de/net/cordis
 
-The supplied snapshot does not cover the complete 2021–2027 programme.
+Required input files: `horizon_europe/nodes.csv` and `horizon_europe/edges.csv`
 
-**Sources**
+**Sample:** RIA and IA projects (including Joint Undertaking equivalents); higher education and research organizations; EU-27, UK, EFTA, Western Balkans, Ukraine and Moldova; at least three eligible projects per organization. This gives 1,890 organizations, 105,855 edges and 4,906 projects. The bipartite organization–project network is projected onto organizations with Newman (2001) weights.
 
-- European Commission (2026). *CORDIS – EU research projects under Horizon Europe (2021–2027).* https://doi.org/10.2906/112117098108/20
-- Netzschleuder (2026). *EU research projects and their participants (CORDIS).* https://networks.skewed.de/net/cordis_projects
+## Reproducing the analysis
 
-## Methodology in Brief
+The project was developed using Python 3.12.10.
 
-### Sample
+1. Clone or download this repository.
+2. Open a terminal in the repository's root directory.
+3. Create a virtual environment: `python -m venv .venv`
+4. Activate it:
+   - Windows: `.venv\Scripts\activate`
+   - macOS/Linux: `source .venv/bin/activate`
+5. Install the dependencies: `python -m pip install -r requirements.txt`
+6. Install Jupyter if needed: `python -m pip install notebook nbconvert`
+7. Launch Jupyter: `jupyter notebook`
+8. Open `network_project_new.ipynb`, restart the kernel and run all cells from top to bottom.
 
-| Criterion | Setting |
-| --- | --- |
-| Funding schemes | Research and Innovation Actions and Innovation Actions, including Joint Undertaking equivalents (`HORIZON-RIA`, `HORIZON-IA`, `HORIZON-JU-RIA`, `HORIZON-JU-IA`) |
-| Organization types | Higher and secondary education establishments (HES) and research organizations (REC) |
-| Geography | EU-27, UK, EFTA, Western Balkans, Ukraine and Moldova (Türkiye excluded) |
-| Minimum participation | At least three distinct eligible projects per organization |
+The notebook must be executed from the repository's root directory. Random seeds are set for community detection, network layouts, approximate betweenness and randomized validation. Some sections, particularly exact betweenness and randomized network validation, are computationally intensive and may take a considerable amount of time.
 
-### Network construction
+## Analysis structure
 
-The original data is a bipartite network of organizations and projects. We project it onto organizations, connecting any pair that shares a project. Following Newman (2001), each shared project contributes `1 / (n − 1)` to the edge weight, where `n` is the full consortium size (including organizations outside the sample), and contributions are summed across projects. This limits the influence of very large consortia. The unweighted count of shared projects is also retained.
+* **P1:** Network construction and community detection.
+* **P2:** Centrality, giants, brokers, geographical patterns and funding analysis.
+* **P3:** Robustness checks and validation.
 
-The resulting graph has **1,890 organizations**, **105,855 undirected edges** and **4,906 represented projects** (density = 0.0593).
+All results can be regenerated by running the main notebook with the supplied data and documented environment.
 
-### Analysis
+## Responsible AI use
 
-1. **Community detection:** Louvain on the Newman-weighted graph (best of 20 seeds, plus a resolution sweep from 0.5 to 1.5). Communities are compared with country, dominant scientific field and activity type using adjusted mutual information (AMI), benchmarked against 200 permutations.
-2. **Giants:** the 50 organizations with the highest degree.
-3. **Brokers:** among organizations with at least ten eligible projects (N = 794), we regress log betweenness on log degree. The 50 organizations with the largest positive residuals are brokers. This measures relative network position, not deliberate brokering or actual information exchange.
-4. **Funding models:** regressions of log recorded EU funding per project on centrality measures, controlling for coordination share, research-organization status and log average consortium size, with country fixed effects and country-clustered standard errors.
-5. **Node-removal experiment:** targeted removal (giants, brokers) versus random removal on the repeated-collaboration graph (ties supported by at least two projects).
-6. **Robustness checks:** alternative brokerage definitions, randomized project memberships (unrestricted and within research areas) and separate project periods.
-
-### Data handling notes
-
-- Scientific orientation is each organization's most frequent second-level EuroSciVoc field across its projects.
-- Coordination is proxied by `order = 1`, since only 23% of selected projects have exactly one coordinator-labelled row, compared with 92% having exactly one `order = 1` row.
-- UK and Swiss EC contributions are treated as missing rather than zero. Funding is available for 1,722 organizations.
-
-## Limitations
-
-- Co-membership in a project does not establish direct communication or knowledge transfer, and the projection creates triangles by construction.
-- Brokerage here is a structural position, not evidence of strategy or hidden institutional power.
-- Funding models are cross-sectional and based on funded institutions only, so they cannot establish causal returns to degree or brokerage.
-- Coordination and funding attributes depend on the quality of the membership records.
-- Broker rankings are sensitive to methodology and to which projects are observed.
-- Excluding firms, less active institutions and organizations outside the geographic scope changes the available paths.
-
-## Responsible AI Use
-
-ChatGPT and Claude were used as supportive tools for paper editing, methodological critique, and code suggestions and corrections.
-
-## Citation
-
-If you use this work, please cite:
-
-```bibtex
-@misc{ans_project_2026,
-  title  = {Who Connects Europe's Research Network, and Who Benefits?},
-  author = {Bal{\'a}zs, R{\'e}ka and B{\'a}rsony, B{\'i}bor and Truong, Linda and McCullough, Grace},
-  year   = {2026},
-  note   = {Applied Network Science, Corvinus University of Budapest},
-  url    = {https://github.com/lindatruong/ANS-Project-2026}
-}
-```
+ChatGPT and Claude were used as supportive tools for paper drafting and editing, methodological critique, and code suggestions and corrections.
 
 ## References
 
-- Blondel, V. D., Guillaume, J.-L., Lambiotte, R., & Lefebvre, E. (2008). Fast unfolding of communities in large networks. *Journal of Statistical Mechanics*, P10008. https://doi.org/10.1088/1742-5468/2008/10/P10008
-- Freeman, L. C. (1977). A set of measures of centrality based on betweenness. *Sociometry*, 40(1), 35–41. https://doi.org/10.2307/3033543
-- Newman, M. E. J. (2001). Scientific collaboration networks. II. Shortest paths, weighted networks, and centrality. *Physical Review E*, 64, 016132. https://doi.org/10.1103/PhysRevE.64.016132
-- Vinh, N. X., Epps, J., & Bailey, J. (2010). Information theoretic measures for clusterings comparison. *Journal of Machine Learning Research*, 11, 2837–2854.
+- Newman, M. E. J. (2001). Scientific collaboration networks. II. Shortest paths, weighted networks, and centrality. *Physical Review E*, 64, 016132.
+- European Commission (2026). *CORDIS – EU research projects under Horizon Europe (2021–2027).* https://doi.org/10.2906/112117098108/20
