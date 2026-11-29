@@ -131,7 +131,7 @@ The resulting graph has **1,890 organizations**, **105,855 undirected edges** an
 
 ## Responsible AI Use
 
-ChatGPT and Claude were used as supportive tools for paper drafting and editing, methodological critique, and code suggestions and corrections.
+ChatGPT and Claude were used as supportive tools for paper editing, methodological critique, and code suggestions and corrections.
 
 ## Citation
 
