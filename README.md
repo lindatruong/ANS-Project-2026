@@ -2,7 +2,7 @@
 
 **Who Connects Europe's Research Network, and Who Benefits?**
 
-Balázs Réka, Bíbor Bársony, Linda Truong, Grace McCullough  
+Réka Balázs, Bíbor Bársony, Linda Truong, Grace McCullough  
 Corvinus University of Budapest · Applied Network Science 2026
 
 This project examines the structure of research collaboration within Horizon Europe, focusing on community structure, highly connected organizations, brokerage, geographical patterns and research funding. It asks how brokers differ from the most connected organizations and what this reveals about the geography of collaboration and the distribution of funding.
